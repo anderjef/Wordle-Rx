@@ -1078,7 +1078,7 @@ function copyStats() {
       mode.push("X"); //append the count of the loss condition (if necessary)
     }
   }
-  setClipboard(`Wordle Rx  ${gamesPlayed}/${gameState.games.length}${lineEnding}anderjef.github.io/Wordle-Rx${lineEnding}ID: ${gameState.ID}${lineEnding}Hash: ${hashCode(gameState.ID + lineEnding + scores)}${lineEnding}Max streak: ${maxStreak}${lineEnding}Mean (successful): ${mean ? mean : "N/A"}${lineEnding}Median (completed): ${median ? median : "N/A"}${lineEnding}Mode (completed): ${mode.length ? mode : "N/A"}${lineEnding}Scores: ${scores}`, "Stats copied to clipboard");
+  setClipboard(`Wordle Rx  ${gamesPlayed}/${gameState.games.length}${lineEnding}anderjef.github.io/Wordle-Rx${lineEnding}ID: ${gameState.ID}${lineEnding}Hash: ${fastHash(gameState.ID + lineEnding + scores)}${lineEnding}Max streak: ${maxStreak}${lineEnding}Mean (successful): ${mean ? mean : "N/A"}${lineEnding}Median (completed): ${median ? median : "N/A"}${lineEnding}Mode (completed): ${mode.length ? mode : "N/A"}${lineEnding}Scores: ${scores}`, "Stats copied to clipboard");
 }
 
 /**
@@ -1086,11 +1086,12 @@ function copyStats() {
  * @param {string} str What to hash
  * @returns The hash
  */
-function hashCode(str) {
-  //inspired by https://werxltd.com/wp/2010/05/13/javascript-implementation-of-javas-string-hashcode-method/
+function fastHash(str) {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     hash = (hash << 5) - hash + str.charCodeAt(i);
+    // Convert to 32-bit integer.
+    hash |= 0;
   }
   return hash;
 }

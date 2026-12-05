@@ -38,7 +38,6 @@ Open the repository with the editor of your choice, or skip installation altoget
 - Inspired by [Wordle from *The New York Times*](https://www.nytimes.com/games/wordle/index.html).
 - Inspired by [Quordle](https://www.quordle.com/).
 - [valid words.txt](valid%20words.txt) from <https://raw.githubusercontent.com/tabatkins/wordle-list/main/words>
-- Generating a hash from a string inspired by <https://werxltd.com/wp/2010/05/13/javascript-implementation-of-javas-string-hashcode-method/>.
 
 ## Author
 
